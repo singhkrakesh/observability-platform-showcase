@@ -1,0 +1,13 @@
+flowchart LR
+    APP["Spring Boot on Kubernetes"] -->|"OTLP"| OTEL["OpenTelemetry Collector"]
+    OTEL --> PROM["Prometheus"]
+    OTEL --> LOKI["Loki"]
+    OTEL --> TEMPO["Tempo"]
+    OTEL --> CRIBL["Cribl Stream"]
+    CRIBL --> SPLUNK["Splunk Enterprise"]
+    PROM --> GRAFANA["Grafana"]
+    LOKI --> GRAFANA
+    TEMPO --> GRAFANA
+    PROM --> ALERT["Alertmanager"]
+    ALERT --> SN["ServiceNow"]
+
